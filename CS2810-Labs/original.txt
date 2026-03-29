@@ -1,0 +1,26 @@
+int getQ1T3(vector<employee>&employees,vector<vector<int>>&v,int root) {
+    if(v.size() == 1) return 1;
+    int n = v.size();
+    vector<pair<int,int>> ages;
+    for(int i=0;i<n;i++) {
+        ages.emplace_back(employees[i].age,i);
+    }
+    sort(ages.begin(),ages.end());
+    int subst = 0;
+    int ans = n;
+    int dpExp = employees[ages[0].second].experience;
+    int prev = ages[0].second;
+    for(int ind=1;ind<n;ind++) {
+        int i = ages[i].second;
+        if(employees[i].age == employees[i-1].age) {
+            subst = max(subst,employees[i].experience);
+            if(dpExp > employees[i].experience) ans--;
+        }
+        else {
+            dpExp = max(dpExp,subst);
+            if(dpExp > employees[i].experience) ans--;
+            dpExp = max(dpExp,employees[i].experience);
+        }
+    }
+    return ans;
+}
