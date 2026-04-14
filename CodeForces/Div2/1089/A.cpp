@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 #define ll long long
 #define ld long double
@@ -17,15 +17,18 @@ using namespace std;
 
 
 void solve() {
-    
+    int n;
+    cin>>n;
+    for(int i=0;i<n;i++) cout<<n-i<<' ';
+    line;
 }
 
 int main()
 {
     bool debug = false;
     #ifndef ONLINE_JUDGE
-        freopen("input.txt", "r", stdin);
-        freopen("output.txt", "w", stdout);
+        // freopen("input.txt", "r", stdin);
+        // freopen("output.txt", "w", stdout);
         debug = true;
     #endif
     
@@ -33,11 +36,11 @@ int main()
     cin.tie(0);
     cout.tie(0);
     ll t = 1;
-    // cin >> t;
+    cin >> t;
     while (t--)
     {
-        if(debug) cout << "--------------DEBUG-------------\n";
+        if(debug) cout << "-->DEBUG<--\n";
         solve();
-        if(debug) cout << "-------------END-------------\n";
+        if(debug) cout << "-->END<--\n";
     }
 }
